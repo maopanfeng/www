@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hans">
+  {{ partial "head.html" . }}
+  <body class="book-library">
+    <link rel="stylesheet" href="{{ "css/books.css" | relURL }}">
+    {{ partial "header.html" . }}
+    {{ $books := site.Data.reading_library }}
+    <main class="library-shell">
+      <section class="library-intro" aria-labelledby="library-title">
+        <div class="library-title">
+          <p class="library-kicker">Growth Investing / Books</p>
+          <h1 id="library-title">读书研究与知识体系</h1>
+          <p>从反复阅读的书中提炼可验证的判断，把投资、企业和复杂系统的知识联系起来。</p>
+          <nav class="library-actions" aria-label="快速导航">
+            <a class="library-primary" href="#catalog">浏览书库</a>
+            <a href="#analysis">阅读首篇研究</a>
+          </nav>
+        </div>
+        <aside class="library-feature">
+          <p class="library-kicker">首篇研究 · 马克·泰尔</p>
+          <a href="#analysis">巴菲特与索罗斯的投资习惯</a>
+          <p>从能力圈与资本保护出发，比较长期企业价值与市场反馈两条研究路径。</p>
+        </aside>
+      </section>
+
+      <div class="library-layout">
+        <aside class="library-sidebar">
+          <nav aria-label="知识库目录">
+            <a href="#catalog">核心书库</a>
+            <a href="#priorities">阅读优先级</a>
+            <a href="#template">研究模板</a>
+            <a href="#analysis">深度分析</a>
+            <a href="#connections">跨书关联</a>
+            <a href="#principles">决策原则</a>
+            <a href="#sources">延伸阅读</a>
+            <a href="#practice">重读与验证</a>
+            <a href="#archive">原有书评</a>
+          </nav>
+        </aside>
+
+        <div class="library-content">
+          <section id="catalog" aria-labelledby="catalog-title">
+            <div class="library-section-heading">
+              <h2 id="catalog-title">一 · 核心书库</h2>
+              <a href="https://weread.qq.com/misc/booklist/79010953_8djNfazD1">微信读书《反复阅读》</a>
+            </div>
+            <p class="library-meta">2026 年 12 月 1 日逐条核验，保留原书单顺序。</p>
+            <div class="library-filters" hidden>
+              <label for="book-query">检索书库</label>
+              <input id="book-query" type="search" placeholder="书名、作者或主题">
+              <div class="library-topics" aria-label="按主题筛选">
+                <button type="button" data-topic="" aria-pressed="true">全部</button>
+                {{ range slice "投资与企业" "认知与学习" "经济与系统" "制度与历史" "科学与健康" }}
+                  <button type="button" data-topic="{{ . }}" aria-pressed="false">{{ . }}</button>
+                {{ end }}
+              </div>
+            </div>
+            <p class="library-count" aria-live="polite">显示 <span id="book-count">{{ len $books }}</span> / {{ len $books }} 本</p>
+            <p id="book-empty" hidden>没有符合条件的书。试试其他关键词或主题。</p>
+            <ol class="library-books">
+              {{ range $books }}
+              <li id="book-{{ .number }}" data-book data-topic="{{ .topic }}">
+                <a class="library-index" href="#book-{{ .number }}" aria-label="书单第 {{ .number }} 项">{{ printf "%02d" (int .number) }}</a>
+                <div><strong>{{ .title }}</strong><span>{{ .author }}</span></div>
+                <span class="library-topic">{{ .topic }}</span>
+                {{ if eq (int .number) 41 }}<a class="library-study" href="#analysis">读研究</a>{{ end }}
+              </li>
+              {{ end }}
+            </ol>
+          </section>
+
+          <section id="priorities">
+            <h2>二 · 知识分类与阅读优先级</h2>
+            <p>先用<a href="#book-41">《巴菲特与索罗斯的投资习惯》</a>、<a href="#book-9">《巴菲特致股东的信》</a>、<a href="#book-11">《极端不确定性》</a>与<a href="#book-48">《系统之美》</a>明确投资假设、反证和反馈机制。</p>
+            <p>下一轮用<a href="#book-3">《怎样选择成长股》</a>、<a href="#book-8">《商界局外人》</a>和<a href="#book-47">《大钱细思》</a>研究竞争优势与资本配置。其他主题随问题查阅。</p>
+          </section>
+
+          <section id="template">
+            <h2>三 · 标准化研究模板</h2>
+            <ol>
+              <li>记录书单序号、版本、研究日期和进度。</li>
+              <li>写清研究问题、作者主张和章节位置。</li>
+              <li>画出因果链，说明与其他框架的适用条件。</li>
+              <li>保存原始证据、反例与未核实项。</li>
+              <li>写下判断规则、复核条件和观察窗口。</li>
+              <li>补记事后结果、重读发现和认知变化。</li>
+            </ol>
+          </section>
+
+          <article class="library-research">
+            {{ with resources.Get "book-research.md" }}{{ $.RenderString .Content }}{{ end }}
+          </article>
+
+          <section id="archive">
+            <h2>原有书评</h2>
+            <ul class="library-archive">
+              {{ range .Pages.ByDate.Reverse }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+              {{ end }}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+    {{ partial "footer.html" . }}
+    <script src="{{ "js/books.js" | relURL }}" defer></script>
+  </body>
+</html>
