@@ -1,6 +1,6 @@
 ---
 title: "Charlie Munger"
-date: 2004-01-01
+date: 2010-01-01
 draft: false
 ---
 

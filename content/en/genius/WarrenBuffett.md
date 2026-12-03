@@ -1,6 +1,6 @@
 ---
 title: "Warren Buffett"
-date: 2003-01-01
+date: 2011-01-01
 draft: false
 ---
 
