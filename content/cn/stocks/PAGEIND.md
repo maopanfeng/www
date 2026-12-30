@@ -1,7 +1,7 @@
 ---
 title: "Page Industries：高ROCE、品牌授权与估值研究"
-date: 2026-12-30
-publishDate: 2026-12-30
+date: 2026-12-30T08:47:18+09:00
+publishDate: 2026-12-30T08:47:18+09:00
 slug: "pageind"
 translationKey: "pageind-2026-12"
 keywords: ["PAGEIND", "Page Industries", "Jockey", "锋丽投资", "Pulak Prasad", "ROCE", "估值", "品牌授权"]
